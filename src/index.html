@@ -9,5 +9,12 @@
 </head>
 <body>
   <app-root></app-root>
+  <script>
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register(new URL('sw.js', document.baseURI));
+      });
+    }
+  </script>
 </body>
 </html>
